@@ -918,6 +918,12 @@
 .work-body h2,
 .work-body h3 { font-size: 20px; letter-spacing: -0.024em; }
 .work-body span { font-size: 13.4px; color: var(--swp-slate); display: block; margin-top: 6px; }
+#work .work-body span {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
 
 .work-body .work-go {
   width: 42px;
@@ -1252,7 +1258,16 @@
   transition: background 0.3s var(--ease), transform 0.4s var(--ease);
 }
 .faq-item[open] > .faq-q i { background: var(--swp-lime); transform: rotate(135deg); }
-.faq-a p { padding: 0 60px 24px 0; font-size: 15px; color: var(--swp-slate); line-height: 1.7; }
+.faq-a p {
+  padding: 0 60px 24px 0;
+  font-size: 15px;
+  color: var(--swp-slate);
+  line-height: 1.7;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
 
 /* The accordion is a native <details name="faq"> group: the browser gives
    us exclusive open/close, keyboard support and correct semantics with no
@@ -1277,7 +1292,15 @@
   padding: clamp(26px, 2.6vw, 36px);
 }
 .faq-aside h2 { font-size: 23px; margin-bottom: 12px; letter-spacing: -0.026em; }
-.faq-aside p { font-size: 14.8px; color: var(--swp-slate); margin-bottom: 24px; }
+.faq-aside p {
+  font-size: 14.8px;
+  color: var(--swp-slate);
+  margin-bottom: 24px;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
 
 @media (max-width: 880px) { .faq-grid { grid-template-columns: 1fr; } }
 
@@ -1643,6 +1666,16 @@
 .method-body .kit > .wrap { padding-inline: 0; }
 .method-body .sec { padding-block: clamp(48px, 5vw, 84px); }
 .method-body .sec-top::before { display: none; }
+/* Justified body text inside the methodology accordion only. */
+.method-body .lead,
+.method-body .about-list li span,
+.method-body .kit-item span,
+.method-body .proc-step p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
 
 @media (max-width: 700px) {
   .method-toggle-t { font-size: 16px; }
