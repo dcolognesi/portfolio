@@ -15,7 +15,9 @@ export const emailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encode
 
 /** Resolve a site-relative path against the configured `site` origin. */
 export function absoluteUrl(path: string, site: URL | undefined): string {
-  const origin = site ?? new URL('http://localhost:4321');
+  // Never fall back to the request origin (e.g. a preview host):
+  // canonical/OG URLs must always use the production domain.
+  const origin = site ?? new URL(siteConfig.url);
   return new URL(path, origin).href;
 }
 
@@ -26,7 +28,9 @@ export function absoluteUrl(path: string, site: URL | undefined): string {
  * already carries its slash; this only guards against the odd edge case.
  */
 export function canonicalUrl(url: URL, site: URL | undefined): string {
-  const origin = site ?? new URL(url.origin);
+  // `Astro.site` is the source of truth; never `url.origin` (request Host,
+  // e.g. a preview host) so canonicals stay on the production domain.
+  const origin = site ?? new URL(siteConfig.url);
   const pathname = url.pathname.endsWith('/') || url.pathname.includes('.')
     ? url.pathname
     : `${url.pathname}/`;

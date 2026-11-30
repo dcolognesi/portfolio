@@ -5,18 +5,13 @@ import astroNoEmail from 'astro-noemail';
 import cloudflare from '@astrojs/cloudflare';
 
 /**
- * The canonical origin of the deployed site.
- *
- * On Cloudflare Pages, set a `SITE_URL` environment variable in
- * Settings → Environment variables (build time) with the production
- * domain, e.g. `https://www.dariocolognesi.it` — or simply replace
- * `DEFAULT_SITE` below. It drives canonical URLs, Open Graph tags, the
- * sitemap, the RSS feed and robots.txt.
+ * The canonical origin of the deployed site (production domain).
+ * It drives canonical URLs, Open Graph tags, the sitemap, the RSS
+ * feed and robots.txt. Hardcoded on purpose: a build-time env override
+ * must never reintroduce the staging/preview host into indexed output.
  */
-const DEFAULT_SITE = 'https://portfolio.oceanmarketingitalia.workers.dev';
-
 export default defineConfig({
-  site: process.env.SITE_URL ?? DEFAULT_SITE,
+  site: 'https://dariocolognesi.it',
 
   // `base: '/repo-name'` is required for project pages on GitHub Pages.
   // base: '/swp-freelancer-portfolio',

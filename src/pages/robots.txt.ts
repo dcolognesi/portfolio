@@ -7,7 +7,9 @@ import type { APIContext } from 'astro';
  * `site` value configured in `astro.config.mjs`.
  */
 export function GET(context: APIContext) {
-  const sitemap = new URL('sitemap-index.xml', context.site ?? 'http://localhost:4321').href;
+  // `context.site` mirrors `site` in astro.config.mjs (production domain);
+  // the fallback must never be a preview/local host.
+  const sitemap = new URL('sitemap-index.xml', context.site ?? 'https://dariocolognesi.it').href;
 
   return new Response(
     `User-agent: *\nAllow: /\n\nSitemap: ${sitemap}\n`,

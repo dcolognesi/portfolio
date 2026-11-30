@@ -25,7 +25,9 @@ export const siteConfig: SiteConfig = {
   title: 'Dario Colognesi — Data Analyst, Marketing Analytics & Automation',
   description:
     'Portfolio of Dario Colognesi, a data analyst working across marketing analytics, BI, automation and technical SEO. Based in Milan, Italy.',
-  url: import.meta.env.SITE ?? 'https://portfolio.oceanmarketingitalia.workers.dev',
+  // `import.meta.env.SITE` mirrors `site` in astro.config.mjs; trailing
+  // slash stripped so `${siteConfig.url}/path/` never doubles it.
+  url: (import.meta.env.SITE ?? 'https://dariocolognesi.it').replace(/\/+$/, ''),
   ogImage: '/images/og-dario.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 630,
