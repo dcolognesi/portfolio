@@ -122,10 +122,24 @@
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) minmax(0, 0.7fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
   gap: clamp(20px, 2.4vw, 52px);
   align-items: center;
 }
+/* Brown box around photo + right text, as in the reference image.
+   No border in the final page — it was only a guide in the mockup. */
+.hero-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 2.4vw, 52px);
+  align-items: center;
+  /* --surface-sand at 30% opacity, hero box only. */
+  background: rgba(201, 189, 169, 0.3);
+  border-radius: var(--r-lg);
+  padding: clamp(18px, 2.2vw, 32px);
+}
+/* Wide enough on the right that "Measurement" stays inside the box. */
+.hero-box .hero-title2 { font-size: clamp(28px, 3vw, 42px); }
 .hero-hi {
   font-family: var(--font-display);
   font-size: clamp(16px, 1.4vw, 20px);
@@ -327,20 +341,18 @@
 @keyframes swp-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 1080px) {
-  .hero-grid { grid-template-columns: 1fr 1fr; gap: 34px; }
-  .hero-card { grid-row: span 2; order: 2; }
+  .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+  .hero-mark { display: none; }
+}
+@media (max-width: 720px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-box { grid-template-columns: 1fr; }
   .hero-right {
     border-left: 0;
     padding-left: 0;
     border-top: 1.5px solid var(--swp-line);
     padding-top: 26px;
-    order: 3;
   }
-  .hero-mark { display: none; }
-}
-@media (max-width: 720px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-card { grid-row: auto; }
   .hero-avail { white-space: normal; font-size: 13px; }
 }
 
