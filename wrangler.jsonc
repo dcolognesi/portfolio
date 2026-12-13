@@ -3,6 +3,21 @@
   "name": "swp-freelancer-portfolio",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_id": "2e38da67-0802-4900-9448-4064b77b882d"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "f23324bed38c47bc8ce75b0b3b4e2105"
+    }
+  ],
   "vars": {
     "CONTACT_FROM_EMAIL": "dario@dariocolognesi.it",
     "CONTACT_TO_EMAIL": "dario.colognesi@gmail.com"
