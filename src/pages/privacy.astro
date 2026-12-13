@@ -5,7 +5,7 @@ import siteConfig from '~/config/site';
 import { emailHref } from '~/lib/utils';
 import { breadcrumbSchema, graph, webPageSchema, websiteSchema } from '~/lib/jsonld';
 
-const updated = 'Last updated: October 2026.';
+const updated = 'Last updated: December 2026.';
 const privacyUrl = `${siteConfig.url}/privacy/`;
 const privacyDescription = `How ${siteConfig.name} handles visitor data.`;
 
@@ -36,8 +36,20 @@ const jsonLd = graph([
     <div class="prose rev">
       <h2>What this site collects</h2>
       <p>
-        This is a static site. It sets no cookies, runs no analytics and loads no third-party
-        tracking scripts. Fonts are served from this domain.
+        This site uses first-party analytics hosted with Cloudflare to count page visits,
+        selected link clicks, active time on a page, and the application identifier in a CV
+        link. The analytics database also stores the user-agent and Cloudflare's approximate
+        city and country when available. It does not store your IP address or full referrer.
+        The CV application identifier is kept in session storage for the current browser tab;
+        the event identifier stays in memory for the current page load. Neither is stored in a
+        cookie or persistent browser storage.
+      </p>
+
+      <h2>Analytics storage</h2>
+      <p>
+        Analytics events are stored in a private Cloudflare D1 database. The site does not use
+        analytics cookies or persistent browser identifiers. Cloudflare may process connection
+        data as part of delivering the site under its own service terms.
       </p>
 
       <h2>Server logs</h2>

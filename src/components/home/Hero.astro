@@ -34,7 +34,7 @@ import { hero } from '~/data/highlights';
         <div class="hero-social">
           {
             siteConfig.social.map((s) => (
-              <a href={s.href} aria-label={s.label} rel="noopener noreferrer" target="_blank">
+              <a href={s.href} aria-label={s.label} data-track={s.icon} rel="noopener noreferrer" target="_blank">
                 <Icon name={s.icon} class="ic-sm" />
               </a>
             ))

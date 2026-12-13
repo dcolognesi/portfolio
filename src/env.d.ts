@@ -6,5 +6,6 @@
  * for the environment variables used by the contact endpoint.
  */
 declare module 'cloudflare:workers' {
-  export const env: Record<string, string | undefined>;
+  export const env: Record<string, unknown>;
+  export function waitUntil(promise: Promise<unknown>): void;
 }
